@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
-const backendInternalUrl =
-  process.env.BACKEND_INTERNAL_URL?.replace(/\/$/, "") ?? "http://127.0.0.1:8000";
+const rawBackendUrl =
+  process.env.BACKEND_INTERNAL_URL?.trim().replace(/\/$/, "") ?? "http://127.0.0.1:8000";
+const backendInternalUrl = /^https?:\/\//i.test(rawBackendUrl)
+  ? rawBackendUrl
+  : `http://${rawBackendUrl}`;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
