@@ -16,11 +16,12 @@ class ApiException implements Exception {
 }
 
 class ApiClient {
-  static const Duration defaultTimeout = Duration(seconds: 10);
-  static const Duration fastTimeout = Duration(seconds: 4);
+  static const Duration defaultTimeout = Duration(seconds: 35);
+  static const Duration fastTimeout = Duration(seconds: 15);
   static const List<String> _fallbackBaseUrls = [
+    'https://moneymap-api-mhxf.onrender.com/api/v1',
+    'https://moneymap-web.onrender.com/api/v1',
     'http://127.0.0.1:8000/api/v1',
-    'http://10.60.80.246:8000/api/v1',
     'http://10.0.2.2:8000/api/v1',
   ];
 
