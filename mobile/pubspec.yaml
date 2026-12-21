@@ -1,0 +1,25 @@
+name: moneymap_mobile
+description: MoneyMap — Track Money. Measure Growth. Build Wealth. Deterministic Personal & Business Financial Management Platform.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  flutter_secure_storage: ^9.2.2
+  local_auth: ^2.3.0
+  intl: ^0.20.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/moneymap_logo.png
