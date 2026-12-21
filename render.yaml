@@ -1,0 +1,44 @@
+databases:
+  - name: moneymap-db
+    databaseName: moneymap
+    user: moneymap
+    plan: free
+
+services:
+  - type: web
+    name: moneymap-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: APP_NAME
+        value: MoneyMap
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: moneymap-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        value: https://moneymap-web.onrender.com,http://localhost:3000
+
+  - type: web
+    name: moneymap-web
+    runtime: node
+    plan: free
+    rootDir: web
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT -H 0.0.0.0
+    envVars:
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: /api/v1
+      - key: BACKEND_INTERNAL_URL
+        fromService:
+          type: web
+          name: moneymap-api
+          property: hostport
